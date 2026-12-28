@@ -1,0 +1,26 @@
+# Code style, applied by clangd (Format Document, or on save in VSCodium).
+---
+Language: Cpp
+BasedOnStyle: LLVM
+
+# Tabs for indentation, spaces only for lining things up inside a line,
+# so code stays aligned whatever tab width someone uses.
+UseTab: AlignWithSpaces
+IndentWidth: 4
+TabWidth: 4
+ContinuationIndentWidth: 4
+AccessModifierOffset: -4 # public:/private: line up with "class"
+
+# Opening braces always on the same line: functions, classes, namespaces,
+# control statements, lambdas, enums. Also gives "} else {".
+BreakBeforeBraces: Attach
+
+# Spaces around binary operators (a + b * c, x = y) are always on in
+# clang-format; there's no setting to turn them off.
+SpaceBeforeAssignmentOperators: true
+
+ColumnLimit: 120
+
+# "int* p" rather than "int *p". Set to Right for the other way.
+PointerAlignment: Left
+...

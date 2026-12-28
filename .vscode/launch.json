@@ -1,0 +1,26 @@
+{
+	// F5 builds the chosen configuration first, then starts it under the debugger (CodeLLDB).
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Debug build",
+			"type": "lldb",
+			"request": "launch",
+			"program": "${workspaceFolder}/build/debug/game",
+			"args": [],
+			"cwd": "${workspaceFolder}",
+			"sourceLanguages": ["cpp"],
+			"preLaunchTask": "Build (debug)"
+		},
+		{
+			"name": "Release build",
+			"type": "lldb",
+			"request": "launch",
+			"program": "${workspaceFolder}/build/release/game",
+			"args": [],
+			"cwd": "${workspaceFolder}",
+			"sourceLanguages": ["cpp"],
+			"preLaunchTask": "Build (release)"
+		}
+	]
+}

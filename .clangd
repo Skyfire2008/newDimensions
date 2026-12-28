@@ -1,0 +1,4 @@
+# clangd reads compile flags from the Debug build's compile_commands.json.
+# It appears after the first build (Ctrl+Shift+B).
+CompileFlags:
+  CompilationDatabase: build/debug

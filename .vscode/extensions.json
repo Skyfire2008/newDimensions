@@ -1,0 +1,14 @@
+{
+	"recommendations": [
+		// Code completion, errors as you type, go to definition, formatting
+		"llvm-vs-code-extensions.vscode-clangd",
+		// Debugger
+		"vadimcn.vscode-lldb",
+		// Type /** above a function and press Enter for a documentation comment
+		"cschlosser.doxdocgen"
+	],
+	"unwantedRecommendations": [
+		// Microsoft's C/C++ extension clashes with clangd and isn't licensed for VSCodium
+		"ms-vscode.cpptools"
+	]
+}
