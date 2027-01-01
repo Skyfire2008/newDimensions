@@ -14,6 +14,8 @@ struct Shader {
 
 	Shader(const std::string& vertSrc, const std::string& fragSrc);
 
+	void use();
+
 	// forbid copying and allow moving
 	Shader(const Shader&) = delete;
 	Shader& operator=(const Shader&) = delete;

@@ -66,6 +66,8 @@ Shader::Shader(const std::string& vertSrc, const std::string& fragSrc) {
 	}
 }
 
+void Shader::use() { glUseProgram(program); }
+
 Shader::~Shader() { glDeleteProgram(program); }
 
 } // namespace graphics

@@ -1,5 +1,6 @@
-#include "gl_debug.h"
-#include "physics.h"
+#include <filesystem>
+#include <iostream>
+#include <string>
 
 #include <glad/gl.h>
 
@@ -7,6 +8,16 @@
 #include <SDL3/SDL_main.h>
 
 #include <glm/glm.hpp>
+
+#include "graphics/buffer.h"
+#include "graphics/shader.h"
+#include "graphics/vertex_array.h"
+#include "util/util.h"
+
+#include "gl_debug.h"
+#include "physics.h"
+
+using namespace graphics;
 
 namespace {
 
@@ -65,7 +76,15 @@ int main(int argc, char* argv[]) {
 #endif
 	SDL_GL_SetSwapInterval(1); // vsync
 
-	const glm::vec3 clearColor{1.0f, 0.05f, 0.08f};
+	const glm::vec3 clearColor{0.0f, 0.0f, 0.0f};
+
+	std::filesystem::path cwd = std::filesystem::current_path();
+	std::cout << cwd.string() << '\n';
+
+	VertexArray emptyVao;
+	std::string vertSrc = util::readFile("assets/shaders/screenTriangle.vert");
+	std::string fragSrc = util::readFile("assets/shaders/test.frag");
+	Shader shader = Shader(vertSrc, fragSrc);
 
 	bool running = true;
 	while (running) {
@@ -91,6 +110,9 @@ int main(int argc, char* argv[]) {
 		glViewport(0, 0, width, height);
 		glClearColor(clearColor.r, clearColor.g, clearColor.b, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT);
+
+		shader.use();
+		emptyVao.drawArrays(3);
 
 		SDL_GL_SwapWindow(window);
 	}
